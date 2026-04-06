@@ -4,9 +4,12 @@
  */
 package calculadora;
 
+import java.awt.BorderLayout;
 import javax.swing.JButton;
 import java.awt.GridLayout;
 import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.JLabel;
 
 /**
  *
@@ -15,8 +18,24 @@ import javax.swing.JFrame;
 public class MainFrame extends javax.swing.JFrame {
     
     private JButton moduloButton, ceButton, clearButton, divButton, seteButton, oitoButton, noveButton,  multButton, quatroButton, cincoButton, seisButton, subButton, umButton, doisButton, tresButton, somaButton, sinalButton, zeroButton, decimalButton, igualButton; 
+    private JPanel numPanel;
+    private JLabel numI, numII;
     
     public MainFrame(){
+        //Principal
+        JFrame bl = new JFrame();
+        bl.setLayout(new BorderLayout());
+        
+        int nI = 0;
+        int nII = 0;
+        
+        numPanel = new JPanel();
+        numI = new JLabel("%d", nI);
+        numII = new JLabel("%d", nII);
+        
+        bl.add(numPanel, BorderLayout.NORTH);
+        
+        //Botões
         moduloButton = new JButton("%");
         ceButton = new JButton("CE");
         clearButton = new JButton("C");
@@ -63,7 +82,7 @@ public class MainFrame extends javax.swing.JFrame {
         add(igualButton);
         
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(400, 400);
+        setSize(500, 500);
         setLocationRelativeTo(null);
     }
     
